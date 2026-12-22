@@ -1,0 +1,29 @@
+# Seedream (Volcengine Ark) image tools.
+# Override this row by id from the profile patch if the key variable, model,
+# region, or output directory differs.
+- insert:
+    - id: tool-seedream
+      name: dsh-plugin-seedream
+      config:
+        enabled: true
+        # Key lookup: environment variable first, then the file below.
+        apiKeyEnv: ARK_API_KEY
+        apiKeyFile: ~/.dsh/secrets/ark-api-key
+        # CN Ark. International BytePlus: https://ark.ap-southeast.bytepluses.com/api/v3
+        baseUrl: https://ark.cn-beijing.volces.com/api/v3
+        # Seedream 5.5: 1K/1.5K/2K, transparent PNG, ~0.13-0.23 CNY/image.
+        # For grouped images switch to doubao-seedream-4-0-20260415 (the only
+        # model with sequential_image_generation in the 2026-12 API).
+        model: doubao-seedream-5-5-261028
+        defaultSize: 2K
+        defaultResponseFormat: url
+        defaultWatermark: false
+        optimizePrompt: false
+        outputDir: output/seedream
+        taskDir: .seedream/tasks
+        autoDownload: true
+        requestTimeoutMs: 240000
+        downloadTimeoutMs: 120000
+        maxRefImages: 14
+        maxRefImageBytes: 30000000
+        maxDownloadBytes: 104857600

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Seedream 图像生成",
+    "description": "调用火山方舟 Seedream 生成/编辑图片：文生图、多参考图融合、组图、payload 预演与费用估算、自动下载到本地、任务记录。"
+  }
+}
